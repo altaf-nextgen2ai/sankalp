@@ -36,8 +36,23 @@ const startServer = async () => {
     await connectDB();
     console.log("Database connected!");
 
+    const allowedOrigins = [
+      "https://sankalppooja.co.in",
+      "https://www.sankalppooja.co.in",
+      "http://localhost:5173",
+      process.env.FRONTEND_URL,
+    ].filter(Boolean);
+
     const corsOptions = {
-      origin: "*",
+      origin: function (origin, callback) {
+        // Allow requests with no origin (Postman, curl, mobile apps)
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error(`Not allowed by CORS: ${origin}`));
+        }
+      },
+      credentials: true,
       methods: "GET,POST,PUT,DELETE,PATCH",
       allowedHeaders: "Content-Type,Authorization,Origin,Accept",
     };
