@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Account Created</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f4f6f8;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 30px auto;
+        background: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .header {
+        background: #0d6efd;
+        padding: 20px;
+        text-align: center;
+        color: #ffffff;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .content {
+        padding: 30px;
+        color: #333333;
+      }
+
+      .content h2 {
+        margin-top: 0;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .content p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 12px 0;
+      }
+
+      .credentials {
+        background: #f8f9fa;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 15px;
+        margin: 20px 0;
+      }
+
+      .credentials p {
+        margin: 6px 0;
+        font-size: 14px;
+      }
+
+      .credentials span {
+        font-weight: 600;
+        color: #000;
+      }
+
+      .warning {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 13px;
+        color: #856404;
+        margin-top: 20px;
+      }
+
+      .footer {
+        background: #f1f1f1;
+        padding: 15px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+      }
+
+      @media (max-width: 600px) {
+        .content {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Welcome to Our Platform</h1>
+      </div>
+
+      <div class="content">
+        <h2>Hello <%= name %>,</h2>
+
+        <p>
+          Your account has been successfully created by the administrator. Below
+          are your login credentials:
+        </p>
+
+        <div class="credentials">
+          <p><span>Email:</span> <%= email %></p>
+          <p><span>Password:</span> <%= password %></p>
+          <p><span>Role:</span> <%= role %></p>
+        </div>
+
+        <div class="warning">
+          For security reasons, please log in and change your password
+          immediately after your first login.
+        </div>
+
+        <p>
+          If you have any questions or did not expect this email, please contact
+          our support team.
+        </p>
+
+        <p>Best regards,<br /><strong>Team</strong></p>
+      </div>
+
+      <div class="footer">
+        © <%= new Date().getFullYear() %> Your Company Name. All rights
+        reserved.
+      </div>
+    </div>
+  </body>
+</html>
