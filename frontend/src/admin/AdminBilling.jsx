@@ -301,17 +301,6 @@ const AdminBilling = () => {
             />
             <input
               className="input"
-              placeholder="Father Name"
-              value={form.customer.fatherName}
-              onChange={(e) =>
-                setForm((p) => ({
-                  ...p,
-                  customer: { ...p.customer, fatherName: e.target.value },
-                }))
-              }
-            />
-            <input
-              className="input"
               placeholder="Phone *"
               value={form.customer.phone}
               onChange={(e) =>
@@ -550,7 +539,7 @@ const AdminBilling = () => {
         ) : (
           <div className="divide-y">
             {bills.map((bill) => {
-              
+
               const agentComm = bill.commissionLedgerIds?.find(
                 (c) => c.beneficiaryRole === "agent",
               );
@@ -573,7 +562,7 @@ const AdminBilling = () => {
                     </div>
 
                     {/* COMMISSION BREAKDOWN (Agent & Sponsorer) */}
-                    <div className="lg:col-span-3 grid grid-cols-2 gap-2 text-center">
+                    <div className="lg:col-span-2 grid grid-cols-2 gap-2 text-center">
                       <div className="bg-gray-50 p-2 rounded">
                         <p className="text-[10px] text-gray-500 uppercase">
                           Agent
@@ -596,10 +585,23 @@ const AdminBilling = () => {
                       </div>
                     </div>
 
-                    {/* CUSTOMER PHONE */}
+                    {/* REFERRED BY */}
                     <div className="lg:col-span-2">
-                      <p className="text-xs text-gray-500">Customer Phone</p>
+                      <p className="text-xs text-gray-500">Sponsor</p>
                       <p className="font-medium text-gray-900">
+                        {bill.referrerName || (
+                          <span className="text-gray-400 text-xs italic">No Sponsor</span>
+                        )}
+                      </p>
+                      {bill.referrerRole && (
+                        <p className="text-[10px] text-gray-400 capitalize">{bill.referrerRole}</p>
+                      )}
+                    </div>
+
+                    {/* CUSTOMER PHONE */}
+                    <div className="lg:col-span-1">
+                      <p className="text-xs text-gray-500">Customer Phone</p>
+                      <p className="font-medium text-gray-900 truncate">
                         {bill.customer?.phone || "-"}
                       </p>
                     </div>
@@ -690,11 +692,10 @@ const AdminBilling = () => {
               <button
                 key={num}
                 onClick={() => goToPage(num)}
-                className={`px-3 py-1 rounded text-sm ${
-                  page === num
-                    ? "bg-blue-600 text-white"
-                    : "border hover:bg-gray-100"
-                }`}
+                className={`px-3 py-1 rounded text-sm ${page === num
+                  ? "bg-blue-600 text-white"
+                  : "border hover:bg-gray-100"
+                  }`}
               >
                 {num}
               </button>
@@ -754,6 +755,14 @@ const AdminBilling = () => {
                   <Detail
                     label="Address"
                     value={selectedBill.customer?.address}
+                  />
+                  <Detail
+                    label="Referred By"
+                    value={
+                      selectedBill.referrerName
+                        ? `${selectedBill.referrerName}${selectedBill.referrerRole ? ` (${selectedBill.referrerRole})` : ""}`
+                        : "No Referral"
+                    }
                   />
                 </div>
               </div>

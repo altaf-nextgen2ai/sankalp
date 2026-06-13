@@ -387,8 +387,7 @@ const Product = () => {
                       {p.variants
                         ?.map(
                           (v) =>
-                            `${v.name}: ${v.options?.join(", ")} | Stock: ${
-                              v.stock
+                            `${v.name}: ${v.options?.join(", ")} | Stock: ${v.stock
                             } | +₹${v.priceModifier}`
                         )
                         .join(" ; ")}
@@ -421,9 +420,8 @@ const Product = () => {
         {/* PAGINATION */}
         <div className="flex justify-end items-center gap-4 mt-4">
           <button
-            className={`flex items-center gap-1 px-3 py-1 rounded border ${
-              page === 1 ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"
-            }`}
+            className={`flex items-center gap-1 px-3 py-1 rounded border ${page === 1 ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100"
+              }`}
             disabled={page === 1}
             onClick={() => setPage(page - 1)}
           >
@@ -435,11 +433,10 @@ const Product = () => {
           </span>
 
           <button
-            className={`flex items-center gap-1 px-3 py-1 rounded border ${
-              page === totalPages
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:bg-gray-100"
-            }`}
+            className={`flex items-center gap-1 px-3 py-1 rounded border ${page === totalPages
+              ? "opacity-50 cursor-not-allowed"
+              : "hover:bg-gray-100"
+              }`}
             disabled={page === totalPages}
             onClick={() => setPage(page + 1)}
           >
@@ -461,7 +458,7 @@ const Product = () => {
 
             {/* NAME */}
             <input
-              placeholder="Name (English)"
+              placeholder="Name"
               className="border p-2 w-full outline-none"
               value={form.name.english}
               onChange={(e) =>
@@ -471,38 +468,16 @@ const Product = () => {
                 })
               }
             />
-            <input
-              placeholder="Name (Hindi)"
-              className="border p-2 w-full outline-none"
-              value={form.name.hindi}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  name: { ...form.name, hindi: e.target.value },
-                })
-              }
-            />
 
             {/* DESCRIPTION */}
             <textarea
-              placeholder="Description (English)"
+              placeholder="Description"
               className="border p-2 w-full outline-none"
               value={form.description.english}
               onChange={(e) =>
                 setForm({
                   ...form,
                   description: { ...form.description, english: e.target.value },
-                })
-              }
-            />
-            <textarea
-              placeholder="Description (Hindi)"
-              className="border p-2 w-full outline-none"
-              value={form.description.hindi}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  description: { ...form.description, hindi: e.target.value },
                 })
               }
             />

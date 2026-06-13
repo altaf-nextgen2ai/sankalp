@@ -109,8 +109,8 @@ export const registrationUser = CatchAsyncError(async (req, res, next) => {
                   referralDoc.ownerRole === "sponsorer"
                     ? 5
                     : referralDoc.ownerRole === "agent"
-                    ? 2
-                    : 0,
+                      ? 2
+                      : 0,
                 platformVersion: process.env.PLATFORM_VERSION || "1.0",
               },
             },
@@ -127,7 +127,7 @@ export const registrationUser = CatchAsyncError(async (req, res, next) => {
     await session.commitTransaction();
     session.endSession();
 
-    newUser.password = undefined; 
+    newUser.password = undefined;
 
     res.status(201).json({
       success: true,
@@ -999,12 +999,12 @@ export const getAllUsers = CatchAsyncError(async (req, res, next) => {
 
   const search = req.query.search
     ? {
-        $or: [
-          { name: { $regex: req.query.search, $options: "i" } },
-          { email: { $regex: req.query.search, $options: "i" } },
-          { phone: { $regex: req.query.search, $options: "i" } },
-        ],
-      }
+      $or: [
+        { name: { $regex: req.query.search, $options: "i" } },
+        { email: { $regex: req.query.search, $options: "i" } },
+        { phone: { $regex: req.query.search, $options: "i" } },
+      ],
+    }
     : {};
 
   const roleFilter = req.query.role ? { role: req.query.role } : {};

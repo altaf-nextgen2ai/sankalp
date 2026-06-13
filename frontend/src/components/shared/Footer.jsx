@@ -1,30 +1,38 @@
-import React from 'react';
+import Logo from "../../../public/img/sankalps.png";
 
 const Footer = () => {
   return (
     <footer className="bg-[#1C1A17] text-[#FAF9F5] pt-20 pb-12 relative overflow-hidden border-t border-stone-800/40">
-      
+
       {/* Subtle Bottom Ambient Glow */}
       <div className="absolute bottom-0 left-1/4 w-[500px] h-[200px] bg-amber-900/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pb-16 border-b border-stone-800/60">
-          
+
           {/* ⚜️ BRAND IDENTITY COLUMN */}
           <div className="space-y-6">
-            <h3 className="text-xl font-serif font-black tracking-widest text-amber-500 uppercase">
-              संकल्प
-            </h3>
+            <div className="flex items-center gap-4">
+              <img src={Logo} alt="Logo" className="h-12 w-auto mb-2" />
+              <div className="flex flex-col justify-center">
+                <span className="text-2xl font-medium tracking-normal font-noto transition-colors duration-300 group-hover:text-amber-800">
+                  संकल्प पूजा भंडार
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.15em] text-amber-700/80 uppercase font-sans mt-1">
+                  Sankalp Pooja Bhandar
+                </span>
+              </div>
+            </div>
             <p className="text-stone-400 text-[13px] leading-relaxed tracking-wide font-medium">
               सनातन परंपराओं की शुद्धता और सात्विकता को आपके द्वार तक पहुंचाने का एक पावन माध्यम। वैदिक रीति से परीक्षित सर्वोत्कृष्ट पूजन सामग्री।
             </p>
-            
+
             {/* Clean Premium Social SVGs (No broken FontAwesome classes) */}
             <div className="flex space-x-4 pt-2">
               {['facebook', 'instagram', 'twitter'].map((platform) => (
-                <a 
-                  key={platform} 
-                  href="#" 
+                <a
+                  key={platform}
+                  href="#"
                   className="w-8 h-8 rounded-lg bg-stone-900 border border-stone-800 flex items-center justify-center text-stone-400 hover:text-amber-500 hover:border-amber-500/40 transition-all duration-300 transform hover:-translate-y-0.5"
                 >
                   <span className="sr-only">{platform}</span>
@@ -37,7 +45,7 @@ const Footer = () => {
               ))}
             </div>
           </div>
-          
+
           {/* ⚡ QUICK LINKS WITH MICRO-TRACE ANIMATION */}
           <div>
             <h3 className="text-xs font-bold tracking-[0.2em] text-stone-200 uppercase mb-6">
@@ -51,8 +59,8 @@ const Footer = () => {
                 { label: 'संपर्क सूत्र (Contact)', path: '/contact' }
               ].map((link) => (
                 <li key={link.path}>
-                  <a 
-                    href={link.path} 
+                  <a
+                    href={link.path}
                     className="group relative inline-flex items-center transition-all duration-300 hover:text-amber-500 hover:translate-x-1"
                   >
                     <span>{link.label}</span>
@@ -62,7 +70,7 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          
+
           {/* ⚡ CUSTOMER SERVICE LINKS */}
           <div>
             <h3 className="text-xs font-bold tracking-[0.2em] text-stone-200 uppercase mb-6">
@@ -76,8 +84,8 @@ const Footer = () => {
                 { label: 'गोपनीयता नीति (Privacy)', path: '/privacy' }
               ].map((link) => (
                 <li key={link.path}>
-                  <a 
-                    href={link.path} 
+                  <a
+                    href={link.path}
                     className="group relative inline-flex items-center transition-all duration-300 hover:text-amber-500 hover:translate-x-1"
                   >
                     <span>{link.label}</span>
@@ -87,7 +95,7 @@ const Footer = () => {
               ))}
             </ul>
           </div>
-          
+
           {/* 📍 REALISTIC CONTACT CORNER */}
           <div>
             <h3 className="text-xs font-bold tracking-[0.2em] text-stone-200 uppercase mb-6">
@@ -109,7 +117,7 @@ const Footer = () => {
             </ul>
           </div>
         </div>
-        
+
         {/* Copyright Frame */}
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[12px] font-medium text-stone-500">
           <p>&copy; {new Date().getFullYear()} संकल्प (MySankalp). सर्वाधिकार सुरक्षित।</p>

@@ -137,6 +137,28 @@ export const getAllBillingAdmin = CatchAsyncError(async (req, res, next) => {
 
   const totalRecords = await Billing.countDocuments(filter);
 
+  // Collect all unique beneficiaryIds from bills to batch-lookup referrals
+  const beneficiaryIds = bills
+    .map((b) => b.beneficiaryId)
+    .filter(Boolean);
+
+  const referralMap = {};
+  if (beneficiaryIds.length > 0) {
+    const referrals = await Referral.find({
+      referredUserId: { $in: beneficiaryIds },
+      isValid: true,
+    }).populate({ path: "referrerId", select: "name role" });
+
+    referrals.forEach((r) => {
+      if (r.referredUserId && r.referrerId) {
+        referralMap[r.referredUserId.toString()] = {
+          name: r.referrerId.name,
+          role: r.referrerId.role,
+        };
+      }
+    });
+  }
+
   const formattedBills = bills.map((bill) => {
     const billObj = bill.toObject();
 
@@ -148,8 +170,14 @@ export const getAllBillingAdmin = CatchAsyncError(async (req, res, next) => {
       (l) => l.beneficiaryRole === "sponsorer",
     );
 
+    const refInfo = bill.beneficiaryId
+      ? referralMap[bill.beneficiaryId.toString()] || null
+      : null;
+
     return {
       ...billObj,
+      referrerName: refInfo ? refInfo.name : null,
+      referrerRole: refInfo ? refInfo.role : null,
       commissionBreakdown: {
         agent: agentComm
           ? {
@@ -203,8 +231,25 @@ export const getSingleBillingAdmin = CatchAsyncError(async (req, res, next) => {
     (l) => l.beneficiaryRole === "sponsorer",
   );
 
+  // Fetch referrer info for this bill's beneficiary
+  let referrerName = null;
+  let referrerRole = null;
+  if (billing.beneficiaryId) {
+    const referral = await Referral.findOne({
+      referredUserId: billing.beneficiaryId,
+      isValid: true,
+    }).populate({ path: "referrerId", select: "name role" });
+
+    if (referral && referral.referrerId) {
+      referrerName = referral.referrerId.name;
+      referrerRole = referral.referrerId.role;
+    }
+  }
+
   const billingWithBreakdown = {
     ...billObj,
+    referrerName,
+    referrerRole,
     commissionBreakdown: {
       agent: agentComm
         ? {

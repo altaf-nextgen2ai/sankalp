@@ -102,13 +102,18 @@ const Login = () => {
           </div>
 
           {/* Form side */}
-          <div className="px-6 py-8 bg-white/95 backdrop-blur-md">
-            <div className="mb-6 text-center">
-              <img src={Logo} alt="Logo" className="mx-auto mb-3 h-24 w-auto" />
-              <h2 className="text-xl font-bold text-gray-900">लॉगिन</h2>
-              <p className="text-sm text-gray-600 mt-1">
-                आपका खाता में प्रवेश करें
-              </p>
+          <div className="px-6 py-6 bg-white/95 backdrop-blur-md">
+            <div className="text-center">
+              <img src={Logo} alt="Logo" className="mx-auto h-24 w-auto" />
+              <div className="flex flex-col justify-center">
+                <span className="text-2xl font-medium text-stone-900 tracking-normal font-noto transition-colors duration-300 group-hover:text-amber-800">
+                  संकल्प पूजा भंडार
+                </span>
+                <span className="text-[9px] font-bold tracking-[0.25em] text-amber-700/80 uppercase font-sans mt-1">
+                  Sankalp Pooja Bhandar
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-gray-900 mt-4">लॉगिन</h2>
             </div>
 
             <form

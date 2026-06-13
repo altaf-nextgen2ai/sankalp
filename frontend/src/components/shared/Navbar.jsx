@@ -37,13 +37,12 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-sm shadow-lg"
-          : "bg-white/80 backdrop-blur-sm shadow-md"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+        ? "bg-white/95 backdrop-blur-sm shadow-lg"
+        : "bg-white/80 backdrop-blur-sm shadow-md"
+        }`}
     >
-      <div className="bg-[#FCFBF7] border-b border-stone-200/40 sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-md bg-opacity-95">
+      <div className="bg-[#FCFBF7] border-b border-stone-200/40 sticky top-0 z-50 w-full transition-all duration-300 backdrop-blur-md bg-opacity-95 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center h-24">
             {" "}
@@ -62,7 +61,7 @@ const Navbar = () => {
                   <span className="text-2xl font-medium text-stone-900 tracking-normal font-noto transition-colors duration-300 group-hover:text-amber-800">
                     संकल्प पूजा भंडार
                   </span>
-                  <span className="text-[9px] font-bold tracking-[0.25em] text-amber-700/80 uppercase font-sans mt-1">
+                  <span className="text-[9px] font-bold tracking-[0.15em] text-amber-700/80 uppercase font-sans mt-1">
                     Sankalp Pooja Bhandar
                   </span>
                 </div>
@@ -85,11 +84,10 @@ const Navbar = () => {
                     <Link
                       key={item.name}
                       to={item.path}
-                      className={`relative px-4 py-2 text-[13px] font-medium tracking-wider uppercase transition-all duration-300 ${
-                        active
-                          ? "text-amber-800 font-bold"
-                          : "text-stone-500 hover:text-stone-900"
-                      }`}
+                      className={`relative px-4 py-2 text-[13px] font-medium tracking-wider uppercase transition-all duration-300 ${active
+                        ? "text-amber-800 font-bold"
+                        : "text-stone-500 hover:text-stone-900"
+                        }`}
                     >
                       <span className="relative z-10">{item.name}</span>
                       {/* Pill bg hata kar luxury brands ki tarah sirf ek sleek fine underline indicator dala hai */}
@@ -107,11 +105,10 @@ const Navbar = () => {
                 {/* 🛒 PREMIER CART CONSOLE CONTAINER - FIXED COLLAPSIBLE LAYOUT */}
                 <Link
                   to="/cart"
-                  className={`relative p-2.5 transition-all duration-300 rounded-xl hover:bg-stone-100/40 block ${
-                    window.location.pathname === "/cart"
-                      ? "text-amber-800"
-                      : "text-stone-500 hover:text-stone-900"
-                  }`}
+                  className={`relative p-2.5 transition-all duration-300 rounded-xl hover:bg-stone-100/40 block ${window.location.pathname === "/cart"
+                    ? "text-amber-800"
+                    : "text-stone-500 hover:text-stone-900"
+                    }`}
                 >
                   {/* High-End Clean Minimal Vector Bag Mapping */}
                   <svg
@@ -205,21 +202,19 @@ const Navbar = () => {
                   <div className="flex items-center space-x-4">
                     <Link
                       to="/login"
-                      className={`text-xs font-semibold tracking-wider uppercase transition-colors duration-200 ${
-                        isActive("/login")
-                          ? "text-amber-800"
-                          : "text-stone-600 hover:text-stone-900"
-                      }`}
+                      className={`text-xs font-semibold tracking-wider uppercase transition-colors duration-200 ${isActive("/login")
+                        ? "text-amber-800"
+                        : "text-stone-600 hover:text-stone-900"
+                        }`}
                     >
                       Login
                     </Link>
                     <Link
                       to="/signup"
-                      className={`px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg border transition-all duration-300 shadow-sm ${
-                        isActive("/signup")
-                          ? "bg-stone-900 text-white border-stone-900"
-                          : "bg-amber-800 text-white border-amber-800 hover:bg-amber-900 hover:border-amber-900 hover:shadow-md"
-                      }`}
+                      className={`px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg border transition-all duration-300 shadow-sm ${isActive("/signup")
+                        ? "bg-stone-900 text-white border-stone-900"
+                        : "bg-amber-800 text-white border-amber-800 hover:bg-amber-900 hover:border-amber-900 hover:shadow-md"
+                        }`}
                     >
                       Sign Up
                     </Link>
@@ -268,9 +263,8 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`${
-          isMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
-        } md:hidden overflow-hidden transition-all duration-300 ease-in-out bg-[#FCFBF7]/98 backdrop-blur-md border-b border-stone-200/40`}
+        className={`${isMenuOpen ? "max-h-[calc(100vh-100px)] opacity-100" : "max-h-0 opacity-0"
+          } md:hidden overflow-auto transition-all duration-300 ease-in-out bg-[#FCFBF7]/98 backdrop-blur-md border-b border-stone-200/40`}
       >
         <div className="px-4 pt-3 pb-4 space-y-1">
           {[
@@ -286,11 +280,10 @@ const Navbar = () => {
             <Link
               key={item.name}
               to={item.path}
-              className={`block px-4 py-2.5 rounded-xl text-[14px] font-medium tracking-wide uppercase transition-colors duration-200 ${
-                isActive(item.path)
-                  ? "text-amber-800 bg-amber-50/60 font-semibold"
-                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
-              }`}
+              className={`block px-4 py-2.5 rounded-xl text-[14px] font-medium tracking-wide uppercase transition-colors duration-200 ${isActive(item.path)
+                ? "text-amber-800 bg-amber-50/60 font-semibold"
+                : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
+                }`}
             >
               {item.name}
             </Link>
@@ -320,21 +313,19 @@ const Navbar = () => {
                 </div>
                 <Link
                   to="/profile"
-                  className={`block px-4 py-2.5 rounded-xl text-[14px] font-medium tracking-wide uppercase transition-colors duration-200 ${
-                    isActive("/profile")
-                      ? "text-amber-800 bg-amber-50/60 font-semibold"
-                      : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
-                  }`}
+                  className={`block px-4 py-2.5 rounded-xl text-[14px] font-medium tracking-wide uppercase transition-colors duration-200 ${isActive("/profile")
+                    ? "text-amber-800 bg-amber-50/60 font-semibold"
+                    : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
+                    }`}
                 >
                   Profile
                 </Link>
                 <Link
                   to="/orders"
-                  className={`block px-4 py-2.5 rounded-xl text-[14px] font-medium tracking-wide uppercase transition-colors duration-200 ${
-                    isActive("/orders")
-                      ? "text-amber-800 bg-amber-50/60 font-semibold"
-                      : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
-                  }`}
+                  className={`block px-4 py-2.5 rounded-xl text-[14px] font-medium tracking-wide uppercase transition-colors duration-200 ${isActive("/orders")
+                    ? "text-amber-800 bg-amber-50/60 font-semibold"
+                    : "text-stone-600 hover:text-stone-900 hover:bg-stone-100/60"
+                    }`}
                 >
                   Orders
                 </Link>
@@ -350,21 +341,19 @@ const Navbar = () => {
               <div className="space-y-2 pt-2">
                 <Link
                   to="/login"
-                  className={`block w-full py-2.5 text-center text-xs font-bold tracking-wider uppercase rounded-xl border transition-all duration-200 ${
-                    isActive("/login")
-                      ? "text-amber-800 bg-amber-50/80 border-amber-200/40"
-                      : "text-stone-700 border-stone-200 hover:bg-stone-50"
-                  }`}
+                  className={`block w-full py-2.5 text-center text-xs font-bold tracking-wider uppercase rounded-xl border transition-all duration-200 ${isActive("/login")
+                    ? "text-amber-800 bg-amber-50/80 border-amber-200/40"
+                    : "text-stone-700 border-stone-200 hover:bg-stone-50"
+                    }`}
                 >
                   Login
                 </Link>
                 <Link
                   to="/signup"
-                  className={`block w-full py-3 text-center text-xs font-bold tracking-wider uppercase rounded-xl transition-all duration-300 shadow-sm ${
-                    isActive("/signup")
-                      ? "bg-stone-900 text-white"
-                      : "bg-amber-800 text-white hover:bg-amber-900"
-                  }`}
+                  className={`block w-full py-3 text-center text-xs font-bold tracking-wider uppercase rounded-xl transition-all duration-300 shadow-sm ${isActive("/signup")
+                    ? "bg-stone-900 text-white"
+                    : "bg-amber-800 text-white hover:bg-amber-900"
+                    }`}
                 >
                   Sign Up
                 </Link>
