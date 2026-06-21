@@ -32,7 +32,15 @@ const categorySchema = new mongoose.Schema(
 
 categorySchema.pre("validate", function (next) {
   if (this.name && !this.slug) {
-    this.slug = slugify(this.name, { lower: true, strict: true });
+    let baseSlug = slugify(this.name, { lower: true, strict: true });
+
+    // Hindi (Devanagari) text ko slugify transliterate nahi karta, khali string deta hai
+    // is case mein unique fallback slug generate karo
+    if (!baseSlug) {
+      baseSlug = `category-${Date.now()}`;
+    }
+
+    this.slug = baseSlug;
   }
   next();
 });
