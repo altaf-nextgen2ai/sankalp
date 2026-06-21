@@ -22,7 +22,7 @@ const productSchema = new mongoose.Schema(
   {
     name: {
       hindi: { type: String, required: true, trim: true },
-      english: { type: String, required: true, trim: true },
+      english: { type: String, trim: true },
     },
     slug: {
       type: String,
@@ -91,8 +91,18 @@ productSchema.pre("save", async function (next) {
     );
   }
 
-  if (!this.slug || this.isModified("name.english")) {
-    let baseSlug = slugify(this.name.english, { lower: true, strict: true });
+  if (!this.slug || this.isModified("name.english") || this.isModified("name.hindi")) {
+    let baseSlug = "";
+
+    if (this.name.english) {
+      baseSlug = slugify(this.name.english, { lower: true, strict: true });
+    }
+
+    // English na ho, ya slugify khali string de (jaisa Hindi text ke saath hota hai)
+    if (!baseSlug) {
+      baseSlug = `product-${Date.now().toString(36)}`;
+    }
+
     let slug = baseSlug;
     let counter = 1;
 

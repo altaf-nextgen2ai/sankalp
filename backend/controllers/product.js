@@ -40,6 +40,7 @@ export const createProduct = CatchAsyncError(async (req, res, next) => {
 
   if (
     !name?.english ||
+    !name?.hindi ||
     price === undefined ||
     price === null ||
     !category
@@ -567,8 +568,8 @@ export const getProductSummary = CatchAsyncError(async (req, res, next) => {
     totalReviews === 0
       ? 0
       : (
-        approvedReviews.reduce((acc, r) => acc + r.rating, 0) / totalReviews
-      ).toFixed(1);
+          approvedReviews.reduce((acc, r) => acc + r.rating, 0) / totalReviews
+        ).toFixed(1);
 
   res.status(200).json({
     success: true,
@@ -737,15 +738,24 @@ export const getAllPublicProducts = CatchAsyncError(async (req, res, next) => {
   const products = await Product.find({
     isActive: true,
     isDeleted: false,
-  }).select("_id name description stock images");
+  })
+    .select("name price category images")
+    .populate("category", "name");
 
   if (!products || products.length === 0) {
     return next(new ErrorHandler("No products found", 404));
   }
 
+  const formattedProducts = products.map((product) => ({
+    name: product.name?.hindi || "",
+    price: product.price,
+    category: product.category?.name || "",
+    image: product.images?.[0]?.secure_url || "",
+  }));
+
   res.status(200).json({
     success: true,
-    count: products.length,
-    data: products,
+    count: formattedProducts.length,
+    data: formattedProducts,
   });
 });
