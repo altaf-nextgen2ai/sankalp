@@ -454,7 +454,7 @@ export const logoutUser = CatchAsyncError(async (req, res, next) => {
 });
 
 export const refreshAccessToken = CatchAsyncError(async (req, res, next) => {
-  const incomingRefreshToken = req.cookies.refreshToken;
+  const incomingRefreshToken = req.cookies.refreshToken || req.headers.authorization?.split(" ")[1];
   if (!incomingRefreshToken) {
     return next(
       new ErrorHandler("Unauthorized request! No refresh token provided", 401),
@@ -517,6 +517,7 @@ export const refreshAccessToken = CatchAsyncError(async (req, res, next) => {
     res.status(200).json({
       success: true,
       message: "Tokens refreshed successfully",
+      accessToken: accessToken,
     });
   } catch (error) {
     if (error.name === "TokenExpiredError") {

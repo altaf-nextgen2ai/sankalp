@@ -8,7 +8,7 @@ dotenv.config();
 
 export const isAuthenticated = async (req, res, next) => {
   try {
-    const token = req.cookies.accessToken;
+    const token = req.cookies.accessToken || req.headers.authorization?.split(" ")[1];
 
     if (!token) {
       return next(new ErrorHandler("Please login to access this resource", 401));

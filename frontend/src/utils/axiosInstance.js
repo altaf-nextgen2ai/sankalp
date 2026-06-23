@@ -1,99 +1,68 @@
 import axios from "axios";
-
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
 const axiosInstance = axios.create({
   baseURL: BASE_URL,
   withCredentials: true,
   timeout: 30000,
-  headers: {
-    "Content-Type": "application/json",
-  },
+  headers: { "Content-Type": "application/json" },
 });
-
-const plainAxios = axios.create({
-  baseURL: BASE_URL,
-  withCredentials: true,
-});
-
-const MAX_RETRIES = 0;
-const RETRY_DELAY = 1000;
-
-const getRetryDelay = (attempt) => RETRY_DELAY * Math.pow(2, attempt - 1);
-
+const plainAxios = axios.create({ baseURL: BASE_URL, withCredentials: true });
 let isRefreshing = false;
 let failedQueue = [];
-
 const processQueue = (error, token = null) => {
   failedQueue.forEach(({ config, resolve, reject }) => {
     if (error) reject(error);
     else {
-      if (token) config.headers.Authorization = `Bearer ${token}`;
+      if (token) config.headers.Authorization = "Bearer " + token;
       resolve(axiosInstance(config));
     }
   });
   failedQueue = [];
 };
-
 axiosInstance.interceptors.request.use(
-  (config) => config,
+  (config) => {
+    const token = localStorage.getItem("accessToken");
+    if (token) config.headers.Authorization = "Bearer " + token;
+    return config;
+  },
   (error) => Promise.reject(error)
 );
-
 axiosInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     const config = error.config;
-
     if (error.response?.status === 401 && !config._retry) {
       if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({ config, resolve, reject });
-        });
+        return new Promise((resolve, reject) => { failedQueue.push({ config, resolve, reject }); });
       }
-
       config._retry = true;
       isRefreshing = true;
-
       try {
-        const response = await plainAxios.post("/user/refresh-token");
+        const refreshToken = localStorage.getItem("refreshToken");
+        const headers = refreshToken ? { Authorization: "Bearer " + refreshToken } : {};
+        const response = await plainAxios.post("/user/refresh-token", {}, { headers });
         if (response.data.success) {
           const newToken = response.data.accessToken;
+          localStorage.setItem("accessToken", newToken);
           processQueue(null, newToken);
-          config.headers.Authorization = `Bearer ${newToken}`;
+          config.headers.Authorization = "Bearer " + newToken;
           return axiosInstance(config);
         } else {
           processQueue(new Error("Refresh failed"), null);
+          localStorage.removeItem("accessToken");
+          localStorage.removeItem("refreshToken");
           return Promise.reject(new Error("Refresh failed"));
         }
       } catch (refreshError) {
         processQueue(refreshError, null);
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
       }
     }
-
-    // Only retry on network errors or 5xx — never retry 4xx client errors
-    const status = error.response?.status;
-    const isRetryable =
-      !error.response || // network/timeout error (no response at all)
-      (status >= 500 && status < 600) || // server errors
-      error.code === "ECONNABORTED" ||
-      error.code === "NETWORK_ERROR";
-
-    if (!config || !isRetryable) return Promise.reject(error);
-
-    // Fix: use consistent variable name _retryCount throughout
-    config._retryCount = (config._retryCount || 0) + 1;
-
-    if (config._retryCount > MAX_RETRIES) return Promise.reject(error);
-
-    const delay = getRetryDelay(config._retryCount);
-    await new Promise((resolve) => setTimeout(resolve, delay));
-
-    return axiosInstance(config);
+    return Promise.reject(error);
   }
 );
-
 export default axiosInstance;
