@@ -2,7 +2,11 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 
-const UPLOAD_DIR = "uploads/";
+import { fileURLToPath } from "url";
+import { dirname } from "path";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const UPLOAD_DIR = path.join(__dirname, "../uploads/");
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 }
@@ -11,13 +15,17 @@ const allowedExtensions = new Set([
   ".jpg",
   ".jpeg",
   ".png",
+  ".webp",
+  ".gif",
+  ".heic",
+  ".heif",
   ".pdf",
   ".doc",
   ".docx",
   ".zip",
 ]);
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 30 * 1024 * 1024;
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
@@ -32,7 +40,10 @@ const storage = multer.diskStorage({
 
 function fileFilter(req, file, cb) {
   const ext = path.extname(file.originalname).toLowerCase();
-  if (!allowedExtensions.has(ext)) {
+  const isImageMime = file.mimetype.startsWith("image/");
+  const isAllowedDoc = [".pdf", ".doc", ".docx", ".zip"].includes(ext);
+
+  if (!allowedExtensions.has(ext) && !isImageMime) {
     return cb(
       new multer.MulterError(
         "LIMIT_UNEXPECTED_FILE",
@@ -61,7 +72,7 @@ export const createUploadMiddleware = (fieldsConfig) => {
         let message;
         switch (err.code) {
           case "LIMIT_FILE_SIZE":
-            message = "File too large. Max size is 10MB.";
+            message = "File too large. Max size is 30MB.";
             break;
           case "LIMIT_UNEXPECTED_FILE":
             message =

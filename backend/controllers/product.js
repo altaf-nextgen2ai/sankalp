@@ -2,6 +2,7 @@ import { CatchAsyncError } from "../middlewares/CatchAsyncError.js";
 import Product from "../models/productModal.js";
 import Review from "../models/reviewModal.js";
 import cloudinary from "../utils/cloudinaryConfig.js";
+import { compressImage } from "../utils/compressImage.js";
 import ErrorHandler from "../utils/ErrorHandler.js";
 import fs from "fs/promises";
 import mongoose from "mongoose";
@@ -38,16 +39,16 @@ export const createProduct = CatchAsyncError(async (req, res, next) => {
     return next(new ErrorHandler("Invalid JSON in request body", 400));
   }
 
-  if (
-    !name?.english ||
-    !name?.hindi ||
-    price === undefined ||
-    price === null ||
-    !category
-  ) {
+  const missingFields = [];
+  if (!name?.english) missingFields.push("name.english");
+  if (!name?.hindi) missingFields.push("name.hindi");
+  if (price === undefined || price === null) missingFields.push("price");
+  if (!category) missingFields.push("category");
+
+  if (missingFields.length > 0) {
     return next(
       new ErrorHandler(
-        "Name (english & hindi), price, and category are required",
+        `Missing required field(s): ${missingFields.join(", ")}`,
         400,
       ),
     );
@@ -69,16 +70,19 @@ export const createProduct = CatchAsyncError(async (req, res, next) => {
   const imageFiles = req.files?.images || [];
 
   try {
-    for (const file of imageFiles) {
-      const result = await cloudinary.uploader.upload(file.path, {
-        folder: "product_images",
-      });
-
-      uploadedImages.push({
-        secure_url: result.secure_url,
-        public_id: result.public_id,
-      });
-    }
+    uploadedImages = await Promise.all(
+      imageFiles.map(async (file) => {
+        const compressedPath = await compressImage(file.path, 5);
+        const result = await cloudinary.uploader.upload(compressedPath, {
+          folder: "product_images",
+        });
+        try { await fs.unlink(compressedPath); } catch(_) {}
+        return {
+          secure_url: result.secure_url,
+          public_id: result.public_id,
+        };
+      })
+    );
 
     const product = await Product.create({
       name: {

@@ -164,7 +164,7 @@ const Product = () => {
 
       if (editId) {
         const { data } = await axiosInstance.put(
-          `/create/update-product/${editId}`,
+          `/product/update-product/${editId}`,
           fd,
           { headers: { "Content-Type": "multipart/form-data" } }
         );

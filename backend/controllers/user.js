@@ -390,14 +390,14 @@ export const loginUser = CatchAsyncError(async (req, res, next) => {
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? "strict" : "lax",
+    sameSite: isProd ? "none" : "lax",
     maxAge: 15 * 60 * 1000,
   });
 
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? "strict" : "lax",
+    sameSite: isProd ? "none" : "lax",
     maxAge: 3 * 24 * 60 * 60 * 1000,
   });
 
@@ -408,6 +408,8 @@ export const loginUser = CatchAsyncError(async (req, res, next) => {
   res.status(200).json({
     success: true,
     message: "User logged in successfully",
+    accessToken: accessToken,
+    refreshToken: refreshToken,
     user: userResponse,
   });
 });
@@ -423,13 +425,13 @@ export const logoutUser = CatchAsyncError(async (req, res, next) => {
   res.clearCookie("accessToken", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: "none",
   });
 
   res.clearCookie("refreshToken", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: "none",
   });
 
   const user = await User.findById(userId);
@@ -503,14 +505,14 @@ export const refreshAccessToken = CatchAsyncError(async (req, res, next) => {
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
       secure: isProd,
-      sameSite: isProd ? "strict" : "lax",
+      sameSite: isProd ? "none" : "lax",
       maxAge: 15 * 60 * 1000,
     });
 
     res.cookie("refreshToken", newRefreshToken, {
       httpOnly: true,
       secure: isProd,
-      sameSite: isProd ? "strict" : "lax",
+      sameSite: isProd ? "none" : "lax",
       maxAge: 3 * 24 * 60 * 60 * 1000,
     });
 
